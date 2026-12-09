@@ -1,0 +1,14 @@
+{
+  "id": "/",
+  "name": "Codex Remote",
+  "short_name": "Codex Remote",
+  "start_url": "/",
+  "display": "standalone",
+  "lang": "zh-CN",
+  "theme_color": "#faf9f7",
+  "background_color": "#faf9f7",
+  "icons": [
+    {"src": "/icon.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

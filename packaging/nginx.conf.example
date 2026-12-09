@@ -1,0 +1,15 @@
+server {
+    listen 443 ssl;
+    server_name codex.example.com;
+    ssl_certificate /etc/ssl/certs/codex.example.com.pem;
+    ssl_certificate_key /etc/ssl/private/codex.example.com.key;
+
+    client_max_body_size 2m;
+
+    location / {
+        proxy_pass http://127.0.0.1:8877;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Codex-Phone-Client $remote_addr;
+    }
+}

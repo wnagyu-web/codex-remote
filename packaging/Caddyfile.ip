@@ -1,0 +1,24 @@
+{
+	admin off
+	auto_https disable_redirects
+	default_sni {$CODEX_PHONE_PUBLIC_HOST}
+	skip_install_trust
+
+	servers {
+		protocols h1 h2
+	}
+}
+
+https://{$CODEX_PHONE_PUBLIC_HOST} {
+	tls {
+		issuer acme {
+			dir https://acme-v02.api.letsencrypt.org/directory
+			profile shortlived
+			disable_http_challenge
+		}
+	}
+
+	reverse_proxy 127.0.0.1:8877 {
+		header_up X-Codex-Phone-Client {remote_host}
+	}
+}

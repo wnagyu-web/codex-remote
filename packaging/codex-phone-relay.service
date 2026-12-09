@@ -1,0 +1,23 @@
+[Unit]
+Description=Codex Remote relay
+After=network.target
+
+[Service]
+Type=simple
+User=codex-phone-relay
+Group=codex-phone-relay
+StateDirectory=codex-phone-relay
+WorkingDirectory=/var/lib/codex-phone-relay
+Environment=CODEX_PHONE_ORIGIN=http://127.0.0.1:8877
+PassEnvironment=CODEX_PHONE_ADMIN_KEY CODEX_PHONE_VAPID_PRIVATE_KEY CODEX_PHONE_VAPID_PUBLIC_KEY CODEX_PHONE_VAPID_SUBJECT
+ExecStart=/usr/bin/python3 /opt/codex-phone-relay/relay.py --origin ${CODEX_PHONE_ORIGIN} --owner-file /var/lib/codex-phone-relay/owner.json
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

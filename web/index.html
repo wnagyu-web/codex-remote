@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f7">
+  <meta name="description" content="查看工位电脑的 Codex 任务，接收通知并处理审批。">
+  <title>Codex Remote</title>
+  <link rel="manifest" href="/app.webmanifest">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="icon" href="/icon.png">
+  <link rel="stylesheet" href="/style.css?v=file-cards-4">
+  <script type="module" src="/app.js?v=turn-status-5"></script>
+</head>
+<body>
+  <main>
+    <p id="initial-status" class="initial-status" role="status">正在连接中转…</p>
+    <section id="login" class="auth" hidden>
+      <h1>登录控制台</h1>
+      <form id="login-form">
+        <label for="key">6 位管理 PIN</label>
+        <input id="key" name="key" type="password" inputmode="numeric" autocomplete="current-password" required>
+        <button class="primary">登录</button>
+      </form>
+    </section>
+    <section id="console" hidden>
+      <header class="top">
+        <button type="button" id="menu" class="icon rail-toggle" aria-label="对话列表" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span></button>
+        <div class="top-label"><h1 id="chat-title">Codex 对话</h1><p id="chat-source" class="meta"></p></div>
+        <button type="button" id="quota" class="quota" aria-label="Codex 用量">用量</button>
+      </header>
+      <div class="grid">
+        <aside class="sidebar">
+          <div class="page-head">
+            <p id="headline" class="meta"></p>
+            <button type="button" class="primary" id="new-task">新建对话</button>
+          </div>
+          <div class="section-head"><h2>对话列表</h2><label class="sr-only" for="filter">按设备筛选</label>
+            <select id="filter"><option value="">所有设备</option></select>
+          </div>
+          <div class="chat-filters">
+            <label class="sr-only" for="search">搜索对话</label>
+            <input id="search" type="search" placeholder="搜索对话标题或项目">
+            <label class="archive"><input id="archived" type="checkbox"> 已归档</label>
+          </div>
+          <div id="tasks" class="task-list"></div>
+          <details class="devices" id="devices-panel">
+            <summary>管理设备</summary>
+            <p id="network" class="meta" role="status"></p>
+            <div id="devices"></div>
+            <div class="toolbar">
+              <button id="pair">添加电脑</button>
+              <button id="notifications">启用通知</button>
+              <button id="logout" class="quiet">退出</button>
+            </div>
+          </details>
+        </aside>
+        <article id="detail" class="detail"></article>
+      </div>
+    </section>
+  </main>
+  <dialog id="dialog"><div id="modal"></div><button id="close" class="quiet">关闭</button></dialog>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

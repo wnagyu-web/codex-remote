@@ -1,0 +1,26 @@
+[Unit]
+Description=Codex Remote public IP TLS proxy
+After=network-online.target codex-phone-relay.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=codex-phone-tls
+Group=codex-phone-tls
+StateDirectory=codex-phone-tls
+Environment=XDG_DATA_HOME=/var/lib/codex-phone-tls
+Environment=XDG_CONFIG_HOME=/var/lib/codex-phone-tls
+Environment=GODEBUG=http2client=0
+ExecStart=/opt/codex-phone-relay/caddy run --config /opt/codex-phone-relay/packaging/Caddyfile.ip --adapter caddyfile
+Restart=on-failure
+RestartSec=10
+UMask=0077
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
